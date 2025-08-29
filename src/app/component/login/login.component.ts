@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { User } from 'src/app/model/user';
-import { UserService } from 'src/app/service/user.service';
 
 @Component({
   selector: 'app-login',
@@ -9,27 +7,11 @@ import { UserService } from 'src/app/service/user.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  users: User[] = []
-  currentUser: User = {}
-  userService: UserService
 
-  constructor(private service: UserService, private router: Router) {
-    this.userService = service
-  }
+  constructor(private router: Router) {}
 
-  getUsers(){
-    this.userService.getUsers().subscribe(res=> alert(JSON.stringify(res)))
-  }
-  login(loginDTO: any){
-    this.userService.login(loginDTO).subscribe(res=> {
-      if(res.statusCode == 200){
-        localStorage.setItem('currentUser', JSON.stringify(res.data))
-        this.router.navigate(['/dashboard'],{queryParams:{ id: res.data.userId }})
-      }
-      else{
-        alert(res.message)
-        return
-      }
-    })
+  login() {
+    // Ignoramos validaciones, siempre deja pasar
+    this.router.navigate(['/home']); // cambia '/home' por la ruta que muestre tus ventanas
   }
 }
